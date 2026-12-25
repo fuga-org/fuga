@@ -87,7 +87,7 @@ void object_release(void *obj)
 	struct object_header *hdr =
 		(struct object_header *)((char *)obj - sizeof(struct object_header));
 
-	uint32_t rc = __atomic_fetch_sub(&hdr->refcount, 1, __ATOMIC_RELAXED);
+	uint32_t rc = __atomic_fetch_sub(&hdr->refcount, 1, __ATOMIC_ACQ_REL);
 
 	if (rc == 1) {
 		struct object_class obj_class = classes[hdr->class];
